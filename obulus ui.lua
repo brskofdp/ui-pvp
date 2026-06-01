@@ -56,6 +56,11 @@ end
 -- // Ui Functions
 do
 	function library:Window(windowInfo)
+    	-- // Destroy existing UI if present
+	    local existing = cre:FindFirstChild("obleus")
+	    if existing then
+	        existing:Destroy()
+	    end
 		-- // Variables
 		local info = windowInfo or {}
 		local window = {Pages = {}, Dragging = false, Delta = UDim2.new(), Delta2 = Vector3.new()}
